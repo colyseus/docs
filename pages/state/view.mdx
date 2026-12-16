@@ -118,6 +118,22 @@ if (client.view.has(player)) {
 }
 ```
 
+### Iterating over the items in a `StateView`
+
+Pass `true` to the `StateView` constructor to enable iteration. The `items` array contains the schema instances you explicitly add to that view. The default `new StateView()` does not populate `items`.
+
+```typescript
+const view = new StateView(true);
+client.view = view;
+view.add(player); // player is already part of the room state.
+
+for (const item of view.items) {
+    console.log(item);
+}
+```
+
+Use `.add()` and `.remove()` to update the view. Do not modify the `items` array directly. The array is not a list of every field the client receives.
+
 ## Specialized tags with `.view(tag: number)`
 
 Sometimes you may want to have multiple views with different fields.
